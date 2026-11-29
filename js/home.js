@@ -6,7 +6,7 @@ const spin = document.querySelector('.spin');   // 회전하는 식탁보
 const svg = document.querySelector('.lines');
 
 // 그림 사이 연결선 보이기: 다시 켜려면 false를 true로 바꾸면 돼
-const SHOW_LINES = false;
+const SHOW_LINES = true;
 
 const onTable = DESSERTS.filter(function (d) { return d.spot !== 'floor'; });
 const onFloor = DESSERTS.filter(function (d) { return d.spot === 'floor'; });
