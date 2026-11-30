@@ -47,7 +47,7 @@ window.addEventListener('pointermove', function (e) {
     d.y = y;
     dragging.el.style.left = x + '%';
     dragging.el.style.top = y + '%';
-    if (SHOW_LINES) drawTableLines();
+
   } else {
     // 식탁 밖: 화면 좌표(px) 그대로
     const s = scene.getBoundingClientRect();

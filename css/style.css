@@ -297,6 +297,18 @@ img { display: block; max-width: 100%; }
   stroke: var(--ink);
   stroke-opacity: 0.6;
   stroke-width: 1.4;
+}
+
+.outer-lines line.halo {
+  stroke: #FFFCF4;
+  stroke-opacity: 0.85;
+  stroke-width: 4.5;
+}
+
+.outer-lines line {
+  stroke-opacity: 0.85;
+  stroke-width: 1.8;
+  stroke-linecap: round;
   vector-effect: non-scaling-stroke;   /* 식탁 크기가 바뀌어도 선 굵기 유지 */
 }
 
@@ -316,6 +328,35 @@ img { display: block; max-width: 100%; }
 
 .dish:hover,
 .dish:focus-visible { z-index: 5; }
+
+/* 장소별 선 색 설명 */
+.legend {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px 12px 14px;
+  font: 12px var(--mono);
+  color: #5F5E5A;
+  filter: drop-shadow(0 2px 3px rgba(60, 40, 20, 0.18));
+}
+
+.legend::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #FFFCF4;
+  clip-path: var(--torn);
+}
+
+.legend a { display: flex; align-items: center; gap: 8px; }
+.legend a:hover { color: var(--red); }
+.legend i { width: 18px; height: 3px; border-radius: 2px; }
+.scene.stacked .legend { position: static; order: -1; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; width: 100%; }
 
 /* 그림 끌어서 옮기기 */
 .dish { touch-action: none; }

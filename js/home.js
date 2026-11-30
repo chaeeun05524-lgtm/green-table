@@ -26,7 +26,7 @@ function drawTableLines() {
     svg.appendChild(line);
   }
 }
-if (SHOW_LINES) drawTableLines();
+// (예전 방식: 식탁 위 그림만 번호 순서로 잇기) 이제 아래 3-1에서 장소별로 그림
 
 // 2. 그림 한 점 만들기 (빨간 번호 + 마우스 올리면 쪽지)
 function makeDish(d) {
@@ -208,13 +208,23 @@ layoutFloor();
 window.addEventListener('load', layoutFloor);     // 그림이 다 불러와지면 크기에 맞춰 다시
 window.addEventListener('resize', layoutFloor);
 
-// 3-1. 식탁 밖 연결선: 식탁 위 마지막 그림 → 식탁 밖 그림들을 번호 순서대로 잇기
-//      식탁이 돌면 끝점도 움직이니까 화면이 바뀔 때마다 다시 그림
+// 3-1. 연결선: 같은 '장소'에서 만난 그림끼리 이어서, 장소마다 다른 색 선으로
+//      식탁 위·밖 상관없이 이어지고, 식탁이 돌면 끝점도 따라 움직여서 계속 다시 그림
+const PLACE_COLORS = {
+  '여행에서': '#7A3E9D',
+  '동네에서': '#3F7CB5',
+  '누군가에게 받은': '#4E8A3A',
+  '카페에서': '#B5651D',
+  '집에서': '#8E5A3C'
+};
+const otherColors = ['#8A5DB0', '#2E8C8C', '#B5487A'];
+
 const outerSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 outerSvg.setAttribute('class', 'outer-lines');
 scene.insertBefore(outerSvg, scene.children[1]);   // 식탁 위, 식탁 밖 그림 아래
 
-const chain = [spin.lastElementChild].concat(floorDishes.map(function (f) { return f.el; }));
+const allDishes = Array.from(document.querySelectorAll('.dish'));
+function dessertOf(el) { return findDessert(el.getAttribute('href').split('=')[1]); }
 
 function center(el, base) {
   const r = (el.querySelector('img') || el).getBoundingClientRect();
@@ -222,24 +232,80 @@ function center(el, base) {
            r: Math.min(r.width, r.height) * 0.42 };   // 그림 안쪽까지는 선을 안 그음
 }
 
+// 장소별로 묶고, 묶음 안에서는 가까운 그림끼리 차례로 잇는 순서 정하기 (선이 덜 엉키게)
+let placeChains = [];
+function buildChains() {
+  const base = scene.getBoundingClientRect();
+  const groups = {};
+  allDishes.forEach(function (el) {
+    const g = dessertOf(el).groups['장소'];
+    if (!groups[g]) groups[g] = [];
+    groups[g].push(el);
+  });
+  let n = 0;
+  placeChains = Object.keys(groups).map(function (g) {
+    const left = groups[g].slice();
+    const pos = function (el) { return center(el, base); };
+    // 번호가 가장 작은 그림에서 시작
+    left.sort(function (a, b) { return dessertOf(a).id - dessertOf(b).id; });
+    const order = [left.shift()];
+    while (left.length) {
+      const last = pos(order[order.length - 1]);
+      let bi = 0;
+      let bd = Infinity;
+      left.forEach(function (el, i) {
+        const p = pos(el);
+        const d = Math.hypot(p.x - last.x, p.y - last.y);
+        if (d < bd) { bd = d; bi = i; }
+      });
+      order.push(left.splice(bi, 1)[0]);
+    }
+    const color = PLACE_COLORS[g] || otherColors[n++ % otherColors.length];
+    return { name: g, color: color, els: order };
+  });
+  drawLegend();
+}
+
 function drawOuterLines() {
   const base = scene.getBoundingClientRect();
   outerSvg.setAttribute('viewBox', '0 0 ' + base.width + ' ' + base.height);
   let paths = '';
-  for (let i = 0; i < chain.length - 1; i++) {
-    const a = center(chain[i], base);
-    const b = center(chain[i + 1], base);
-    const len = Math.hypot(b.x - a.x, b.y - a.y);
-    if (len <= a.r + b.r) continue;
-    const ux = (b.x - a.x) / len;
-    const uy = (b.y - a.y) / len;
-    paths += '<line x1="' + (a.x + ux * a.r) + '" y1="' + (a.y + uy * a.r) +
-             '" x2="' + (b.x - ux * b.r) + '" y2="' + (b.y - uy * b.r) + '"/>';
-  }
-  outerSvg.innerHTML = paths;
+  let halo = '';
+  placeChains.forEach(function (c) {
+    for (let i = 0; i < c.els.length - 1; i++) {
+      const a = center(c.els[i], base);
+      const b = center(c.els[i + 1], base);
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len <= a.r + b.r) continue;
+      const ux = (b.x - a.x) / len;
+      const uy = (b.y - a.y) / len;
+      const xy = ' x1="' + (a.x + ux * a.r) + '" y1="' + (a.y + uy * a.r) +
+                 '" x2="' + (b.x - ux * b.r) + '" y2="' + (b.y - uy * b.r) + '"/>';
+      halo += '<line class="halo"' + xy;                              // 체크무늬 위에서도 보이게 흰 테두리
+      paths += '<line style="stroke:' + c.color + '"' + xy;
+    }
+  });
+  outerSvg.innerHTML = halo + paths;
   requestAnimationFrame(drawOuterLines);
 }
-if (SHOW_LINES) requestAnimationFrame(drawOuterLines);
+
+// 선 색 설명 (왼쪽 아래 작은 쪽지): 누르면 그 장소만 진하게 보기
+const legend = document.createElement('div');
+legend.className = 'legend';
+function drawLegend() {
+  legend.innerHTML = placeChains.filter(function (c) { return c.els.length > 1; }).map(function (c) {
+    return '<a href="index.html?' + encodeURIComponent('장소') + '=' + encodeURIComponent(c.name) + '">' +
+           '<i style="background:' + c.color + '"></i>' + c.name + '</a>';
+  }).join('');
+}
+
+if (SHOW_LINES) {
+  scene.appendChild(legend);
+  buildChains();
+  window.addEventListener('load', buildChains);
+  window.addEventListener('resize', buildChains);
+  requestAnimationFrame(drawOuterLines);
+}
 
 
 // 4. 쪽지: 회전하지 않는 바깥(.scene)에 하나만 두고 마우스를 따라다니게
