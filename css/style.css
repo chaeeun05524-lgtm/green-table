@@ -397,8 +397,8 @@ img { display: block; max-width: 100%; }
 /* 빨간 번호: 크레용으로 손으로 그린 동그라미 */
 .num {
   position: absolute;
-  top: -8%;
-  right: -8%;
+  top: -4%;
+  right: -4%;
   width: 2.3em;
   height: 2.3em;
   display: grid;
@@ -406,7 +406,7 @@ img { display: block; max-width: 100%; }
   padding-top: 0.1em;
   background: var(--ring) center / 100% 100% no-repeat;
   color: var(--red);
-  font: 700 clamp(12px, 1.7vw, 15px) / 1 var(--title);
+  font: 700 clamp(9px, 1.15vw, 11px) / 1 var(--title);   /* 번호 크기 */
 }
 
 /* 숫자도 크레용으로 쓴 듯 거칠게 */
