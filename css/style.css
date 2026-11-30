@@ -59,7 +59,7 @@ img { display: block; max-width: 100%; }
 /* ---------- 공통 머리말 ---------- */
 .site-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 24px;
   margin: 0 48px;
   padding: 28px 0 20px;
@@ -98,7 +98,8 @@ img { display: block; max-width: 100%; }
 .menu {
   margin-left: auto;
   display: flex;
-  gap: 32px;
+  align-items: center;
+  gap: 28px;
   font-family: var(--title);
   font-size: 15px;
   font-weight: 700;
@@ -106,6 +107,26 @@ img { display: block; max-width: 100%; }
 
 .menu a:hover,
 .menu a.on { color: var(--red); }
+
+/* 식탁 / 영수증 모드 바꾸기 */
+.modes {
+  display: inline-flex;
+  padding: 3px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+.modes a {
+  padding: 2px 14px;
+  border-radius: 999px;
+}
+
+.modes a.on {
+  background: var(--red);
+  color: #fff;
+}
+
+.modes a.on:hover { color: #fff; }
 
 
 /* ---------- 날짜 도장 (홈·상세 공통) ---------- */
@@ -150,8 +171,8 @@ img { display: block; max-width: 100%; }
 /* 화면 전체 무대: 식탁 + 주변 종이 위 그림들 */
 .scene {
   position: relative;
-  margin: 24px 48px 48px;
-  min-height: min(62vw, 860px);
+  margin: 12px 48px 0;
+  min-height: 420px;
 }
 
 /* 식탁 밖 그림: 돌지 않고, 그림자를 옅게 */
@@ -455,6 +476,12 @@ img { display: block; max-width: 100%; }
 .colophon .tag { font-family: var(--mono); font-size: 12px; color: var(--red); margin-top: 6px; }
 .colophon .tag.mute { color: var(--mute); margin-top: 0; }
 .colophon .lead { margin-top: 28px; font: 13px / 1.9 var(--mono); color: #5F5E5A; }
+
+.receipt-page {
+  margin-top: 40px;
+  background: none;
+  padding-top: 0;
+}
 
 /* 영수증 */
 .receipt-wrap {

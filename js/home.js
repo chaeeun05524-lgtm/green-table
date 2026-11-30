@@ -99,30 +99,30 @@ function layoutFloor() {
   }
   scene.classList.remove('stacked');
 
-  const T = tableEl.offsetWidth;          // 식탁 지름
-  const step = T * 0.17;                  // 그림 한 칸 크기
-  let padY = step * 0.9;                  // 식탁 위아래 여백
-  let cells = [];
-  let H, cx, cy;
+  // 들어가자마자 한 화면에 다 보이게: 머리말 아래 남은 높이를 무대 높이로
+  const H = Math.max(window.innerHeight - scene.getBoundingClientRect().top - window.scrollY - 16, 420);
+  const cx = W / 2;
+  const cy = H / 2;
+  let T = Math.min(H * 0.92, W * 0.58);   // 식탁 지름: 화면 높이에 맞춤
+  let step, cells;
 
-  // 자리가 모자라면 위아래 여백을 늘려가며 다시 찾기
-  for (let k = 0; k < 15; k++) {
-    H = T + padY * 2;
-    cx = W / 2;
-    cy = padY + T / 2;
+  // 식탁 밖 그림 자리가 모자라면 식탁을 조금씩 줄여가며 다시 찾기
+  for (let k = 0; k < 20; k++) {
+    step = T * 0.17;                      // 그림 한 칸 크기
     cells = [];
-    for (let y = step * 0.55; y < H - step * 0.45; y += step * 0.95) {
-      for (let x = step * 0.55; x < W - step * 0.45; x += step) {
+    for (let y = step * 0.5; y < H - step * 0.4; y += step * 0.92) {
+      for (let x = step * 0.5; x < W - step * 0.4; x += step) {
         const far = Math.hypot(x - cx, y - cy) > T / 2 + step * 0.55;
         if (far) cells.push({ x: x, y: y });
       }
     }
     if (cells.length >= floorDishes.length) break;
-    padY += step * 0.5;
+    T *= 0.95;
   }
 
   scene.style.height = H + 'px';
-  tableEl.style.top = padY + 'px';
+  tableEl.style.width = T + 'px';
+  tableEl.style.top = (cy - T / 2) + 'px';
 
   // 서로 최대한 멀리 떨어지게 자리 고르기
   const chosen = [cells[0]];
@@ -194,7 +194,7 @@ function layoutFloor() {
       const min = T / 2 + f.r * 0.8;
       if (d < min) { f.x = cx + dx / d * min; f.y = cy + dy / d * min; }
       f.x = Math.min(Math.max(f.x, f.r * 0.6), W - f.r * 0.6);
-      f.y = Math.min(Math.max(f.y, f.r * 0.6), H - f.r * 0.6);
+      f.y = Math.min(Math.max(f.y, f.r * 0.95), H - f.r * 0.8);   // 위쪽 용수철 줄에 걸리지 않게
     });
   }
 
@@ -279,40 +279,3 @@ const params = new URLSearchParams(location.search);
   chip.innerHTML = key + ' · <b>' + value + '</b> 만 보는 중 <span>✕ 전체 보기</span>';
   scene.parentNode.insertBefore(chip, scene);
 });
-
-// 5. 하단 색인: 영수증 (품목 = 음식, 가격 대신 장소·날짜)
-const receipt = document.getElementById('receipt');
-const told = DESSERTS.filter(function (d) { return d.story; }).length;   // 이야기를 적은 접시 수
-let rows = '';
-DESSERTS.forEach(function (d) {
-  rows +=
-    '<a class="row" href="detail.html?id=' + d.id + '">' +
-      '<span class="no">' + pad(d.id) + '</span>' +
-      '<span class="item">' + d.name + '</span>' +
-      '<span class="dots"></span>' +
-      '<span class="where">' + d.place + '</span>' +
-    '</a>' +
-    (d.date ? '<div class="sub">' + d.date + (d.memory ? ' · ' + d.memory : '') + '</div>' : '');
-});
-receipt.innerHTML =
-  '<div class="r-head">' +
-    '<b>그 린 식 탁</b>' +
-    '<span>GREEN TABLE</span>' +
-    '<span>색연필 · 종이 · 기억</span>' +
-  '</div>' +
-  '<div class="r-meta"><span>NO. 001</span><span>' + todayText() + '</span></div>' +
-  '<div class="r-line"></div>' +
-  '<div class="row th"><span class="no">NO</span><span class="item">품목</span><span class="dots"></span><span class="where">만난 곳</span></div>' +
-  '<div class="r-line"></div>' +
-  rows +
-  '<div class="r-line"></div>' +
-  '<div class="row total"><span class="item">합계</span><span class="dots"></span><span class="where">' + DESSERTS.length + ' 접시</span></div>' +
-  '<div class="row"><span class="item">적어 둔 기억</span><span class="dots"></span><span class="where">' + told + ' 개</span></div>' +
-  '<div class="r-line"></div>' +
-  '<p class="r-foot">다음 접시: 준비 중<br>잘 먹었습니다 :)</p>' +
-  '<div class="barcode"></div>';
-
-// 6. 날짜 도장: 가장 최근에 기록한 날짜 (아직 없으면 오늘)
-const stamp = document.getElementById('stamp');
-const last = latestDate();
-stamp.textContent = stampDate(last || todayText());
