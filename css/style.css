@@ -800,14 +800,168 @@ img { display: block; max-width: 100%; }
 /* =========================================================
    소개
    ========================================================= */
-.about { max-width: 720px; margin: 24px auto 72px; padding: 0 24px; }
-.about p { font-size: 16px; line-height: 1.9; margin-bottom: 12px; }
-.about strong { color: var(--red); }
+.about {
+  position: relative;
+  max-width: 1100px;
+  margin: 56px auto 80px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
+/* 스케치북 한 장 */
+.sketchbook {
+  position: relative;
+  padding: 64px 64px 56px;
+  background-color: #FFFEFA;
+  background-image: var(--grain), var(--fiber);
+  border-radius: 4px 4px 6px 6px;
+  rotate: -1deg;
+  box-shadow:
+    0 1px 0 #EAE5DA,
+    0 3px 0 #FFFEFA, 0 4px 0 #E3DED2,   /* 밑에 깔린 종이 몇 장 */
+    0 6px 0 #FFFEFA, 0 7px 0 #DED8CB,
+    0 18px 30px rgba(60, 40, 20, 0.16);
+}
+
+/* 위쪽 스프링 고리 */
+.rings {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: -16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.rings span {
+  position: relative;
+  width: 14px;
+  height: 34px;
+}
+
+.rings span::before {   /* 종이에 뚫린 구멍 */
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D9D3C6;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.rings span::after {    /* 철사 고리 */
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 5px;
+  height: 30px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8E8A83, #E8E5DF 45%, #77736C);
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.note-title {
+  font: 700 34px var(--title);
+  display: inline-block;
+  padding-bottom: 10px;
+  background: var(--crayon) bottom / 100% 12px no-repeat;   /* 크레용 밑줄 */
+  -webkit-mask-image: var(--rough);
+  mask-image: var(--rough);
+}
+
+.note-sub {
+  margin: 10px 0 30px;
+  font: 12px var(--mono);
+  color: var(--mute);
+}
+
+.about p { font-size: 16px; line-height: 2; margin-bottom: 16px; }
+
+/* 형광펜 대신 색연필로 쓱 칠한 강조 */
+.about mark {
+  background: linear-gradient(100deg, transparent 2%, rgba(242, 162, 58, 0.38) 4%, rgba(242, 162, 58, 0.3) 96%, transparent 98%) 0 62% / 100% 52% no-repeat;
+  color: inherit;
+  padding: 0 2px;
+}
+
+.sign {
+  margin-top: 28px;
+  text-align: right;
+  font: 700 18px var(--title);
+}
+
+.sign span { color: var(--red); }
+
+/* 테이프로 붙인 그림 */
+.taped {
+  position: absolute;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(60, 40, 20, 0.18);
+}
+
+.taped img { width: 100%; }
+
+.taped::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 60px;
+  height: 20px;
+  translate: -50% 0;
+  rotate: -6deg;
+  background: var(--tape) center / cover;
+  opacity: 0.82;
+  clip-path: var(--tape-cut);
+}
+
+.taped.t1 { width: 130px; right: -46px; top: 28px; rotate: 7deg; }
+.taped.t2 { width: 84px; left: -40px; bottom: 120px; rotate: -9deg; }
+.taped.t3 { width: 78px; right: 64px; bottom: -34px; rotate: -4deg; }
+.taped.t3::before { rotate: 8deg; }
+
+/* 색연필 낙서 */
+.doodle {
+  position: absolute;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.doodle.d1 { width: 34px; left: 22px; top: 22px; stroke: #F2A23A; rotate: -12deg; }
+.doodle.d2 { width: 64px; left: 40%; bottom: 22px; stroke: #5B8DB8; }
+.doodle.d3 { width: 30px; right: 150px; top: 60px; stroke: #E79AB0; rotate: 10deg; }
+
+/* 옆에 놓인 색연필들 */
+.pencils {
+  width: 100%;
+  max-width: 380px;
+  margin-top: 140px;
+  filter: drop-shadow(0 4px 3px rgba(60, 40, 20, 0.22));
+}
+
 
 /* =========================================================
    좁은 화면 (휴대폰)
    ========================================================= */
 @media (max-width: 800px) {
+  .about { grid-template-columns: 1fr; margin: 52px auto 48px; padding: 0 20px; }
+  .sketchbook { padding: 52px 26px 44px; rotate: 0deg; }
+  .taped.t1 { width: 96px; right: -14px; top: -6px; }
+  .taped.t2 { display: none; }
+  .taped.t3 { right: 20px; }
+  .doodle.d3 { right: 110px; }
+  .pencils { margin: 10px auto 0; max-width: 300px; }
+
   .zooms { gap: 28px; }
   .zoom { width: 110px; height: 110px; }
   .zoom-wrap::after { left: -11px; top: -10px; width: 132px; height: 129px; }
