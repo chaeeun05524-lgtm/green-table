@@ -890,14 +890,6 @@ img { display: block; max-width: 100%; }
   padding: 0 2px;
 }
 
-.sign {
-  margin-top: 28px;
-  text-align: right;
-  font: 700 18px var(--title);
-}
-
-.sign span { color: var(--red); }
-
 /* 테이프로 붙인 그림 */
 .taped {
   position: absolute;
