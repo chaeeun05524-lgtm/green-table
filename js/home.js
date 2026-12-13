@@ -8,6 +8,23 @@ const svg = document.querySelector('.lines');
 // 그림 사이 연결선 보이기: 다시 켜려면 false를 true로 바꾸면 돼
 const SHOW_LINES = true;
 
+// 장소 분류마다 색: 번호 동그라미와 연결선에 씀
+const PLACE_COLORS = {
+  '여행에서': '#7A3E9D',
+  '동네에서': '#3F7CB5',
+  '누군가에게 받은': '#4E8A3A',
+  '카페에서': '#B5651D',
+  '집에서': '#D9578E'
+};
+const otherColors = ['#8A5DB0', '#2E8C8C', '#B5487A'];
+const PLACE_ORDER = Object.keys(PLACE_COLORS);   // 식탁 둘레에 놓는 순서 (위쪽부터 시계 방향)
+function placeColor(g) {
+  if (PLACE_COLORS[g]) return PLACE_COLORS[g];
+  const extra = Array.from(new Set(DESSERTS.map(function (d) { return d.groups['장소']; })))
+    .filter(function (x) { return !PLACE_COLORS[x]; });
+  return otherColors[extra.indexOf(g) % otherColors.length];
+}
+
 const onTable = DESSERTS.filter(function (d) { return d.spot !== 'floor'; });
 const onFloor = DESSERTS.filter(function (d) { return d.spot === 'floor'; });
 
@@ -35,6 +52,8 @@ function makeDish(d) {
   dish.href = 'detail.html?id=' + d.id;
   dish.style.setProperty('--rot', (d.rotate || 0) + 'deg');
   dish.style.setProperty('--i', d.id - 1);   // 놓이는 순서
+  dish.style.setProperty('--gc', placeColor(d.groups['장소']));   // 장소 색 (번호 동그라미)
+  dish.dataset.place = d.groups['장소'];
   dish.innerHTML =
     '<img src="' + d.image + '" alt="' + d.name + '">' +
     '<span class="num">' + d.id + '</span>';
@@ -146,7 +165,13 @@ function layoutFloor() {
     return (Math.atan2(c.y - cy, c.x - cx) + Math.PI * 2.5) % (Math.PI * 2);
   }
 
-  floorDishes.forEach(function (f, i) {
+  // 같은 장소끼리 이웃하게: 장소 순서대로 줄 세운 뒤 식탁 둘레 순서대로 자리 주기
+  const byPlace = floorDishes.slice().sort(function (a, b) {
+    const ga = PLACE_ORDER.indexOf(a.d.groups['장소']);
+    const gb = PLACE_ORDER.indexOf(b.d.groups['장소']);
+    return (ga < 0 ? 99 : ga) - (gb < 0 ? 99 : gb) || a.d.id - b.d.id;
+  });
+  byPlace.forEach(function (f, i) {
     const c = chosen[i];
     // 지그재그: 하나는 식탁 쪽으로, 하나는 바깥쪽으로 번갈아 밀기
     const dx = c.x - cx;
@@ -210,20 +235,14 @@ window.addEventListener('resize', layoutFloor);
 
 // 3-1. 연결선: 같은 '장소'에서 만난 그림끼리 이어서, 장소마다 다른 색 선으로
 //      식탁 위·밖 상관없이 이어지고, 식탁이 돌면 끝점도 따라 움직여서 계속 다시 그림
-const PLACE_COLORS = {
-  '여행에서': '#7A3E9D',
-  '동네에서': '#3F7CB5',
-  '누군가에게 받은': '#4E8A3A',
-  '카페에서': '#B5651D',
-  '집에서': '#D9578E'
-};
-const otherColors = ['#8A5DB0', '#2E8C8C', '#B5487A'];
 
 const outerSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 outerSvg.setAttribute('class', 'outer-lines');
 scene.insertBefore(outerSvg, scene.children[1]);   // 식탁 위, 식탁 밖 그림 아래
 
 const allDishes = Array.from(document.querySelectorAll('.dish'));
+const legend = document.createElement('div');
+legend.className = 'legend';
 function dessertOf(el) { return findDessert(el.getAttribute('href').split('=')[1]); }
 
 function center(el, base) {
@@ -242,7 +261,6 @@ function buildChains() {
     if (!groups[g]) groups[g] = [];
     groups[g].push(el);
   });
-  let n = 0;
   placeChains = Object.keys(groups).map(function (g) {
     const left = groups[g].slice();
     const pos = function (el) { return center(el, base); };
@@ -260,10 +278,24 @@ function buildChains() {
       });
       order.push(left.splice(bi, 1)[0]);
     }
-    const color = PLACE_COLORS[g] || otherColors[n++ % otherColors.length];
+    const color = placeColor(g);
     return { name: g, color: color, els: order };
   });
   drawLegend();
+}
+
+// 지금 선을 보여줄 장소 (평소엔 없음: 그림이나 범례에 마우스를 올리면 생김)
+let activePlace = null;
+let pinnedPlace = null;   // 범례를 눌러 고정한 장소
+function setActive(g) {
+  activePlace = g || pinnedPlace;
+  scene.classList.toggle('placing', !!activePlace);
+  allDishes.forEach(function (el) {
+    el.classList.toggle('in-place', el.dataset.place === activePlace);
+  });
+  legend.querySelectorAll('a').forEach(function (a) {
+    a.classList.toggle('on', a.dataset.place === activePlace);
+  });
 }
 
 function drawOuterLines() {
@@ -272,6 +304,7 @@ function drawOuterLines() {
   let paths = '';
   let halo = '';
   placeChains.forEach(function (c) {
+    if (c.name !== activePlace) return;
     for (let i = 0; i < c.els.length - 1; i++) {
       const a = center(c.els[i], base);
       const b = center(c.els[i + 1], base);
@@ -289,15 +322,31 @@ function drawOuterLines() {
   requestAnimationFrame(drawOuterLines);
 }
 
-// 선 색 설명 (왼쪽 아래 작은 쪽지): 누르면 그 장소만 진하게 보기
-const legend = document.createElement('div');
-legend.className = 'legend';
+// 장소 색 설명 (왼쪽 아래 작은 쪽지): 올리면 선이 보이고, 누르면 켜둔 채 고정
 function drawLegend() {
-  legend.innerHTML = placeChains.filter(function (c) { return c.els.length > 1; }).map(function (c) {
-    return '<a href="index.html?' + encodeURIComponent('장소') + '=' + encodeURIComponent(c.name) + '">' +
-           '<i style="background:' + c.color + '"></i>' + c.name + '</a>';
+  const sorted = placeChains.slice().sort(function (a, b) {
+    return PLACE_ORDER.indexOf(a.name) - PLACE_ORDER.indexOf(b.name);
+  });
+  legend.innerHTML = sorted.map(function (c) {
+    return '<a href="#" data-place="' + c.name + '">' +
+           '<i style="background:' + c.color + '"></i>' + c.name + '<em>' + c.els.length + '</em></a>';
   }).join('');
+  legend.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { setActive(a.dataset.place); });
+    a.addEventListener('mouseleave', function () { setActive(null); });
+    a.addEventListener('click', function (e) {   // 누르면 그 장소 선을 켜둔 채로 고정, 다시 누르면 해제
+      e.preventDefault();
+      pinnedPlace = pinnedPlace === a.dataset.place ? null : a.dataset.place;
+      setActive(pinnedPlace);
+    });
+  });
 }
+
+// 그림에 마우스를 올리면 같은 장소 그림들만 선으로 이어 보여주기
+allDishes.forEach(function (el) {
+  el.addEventListener('mouseenter', function () { setActive(el.dataset.place); });
+  el.addEventListener('mouseleave', function () { setActive(null); });
+});
 
 if (SHOW_LINES) {
   scene.appendChild(legend);
