@@ -215,7 +215,7 @@ const PLACE_COLORS = {
   '동네에서': '#3F7CB5',
   '누군가에게 받은': '#4E8A3A',
   '카페에서': '#B5651D',
-  '집에서': '#8E5A3C'
+  '집에서': '#D9578E'
 };
 const otherColors = ['#8A5DB0', '#2E8C8C', '#B5487A'];
 

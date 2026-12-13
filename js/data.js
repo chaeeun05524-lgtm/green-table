@@ -23,13 +23,13 @@ const DESSERTS = [
     en: 'Pancake',
     image: 'images/pancake.webp',
     x: 50, y: 50, size: 24.1, rotate: 0,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.04.12',
+    place: '연남동 브런치 가게',
+    who: '동생이랑',
+    memory: '시럽이 접시 밖까지 흘렀던 날',
+    story: '주말 아침에 동생이랑 줄 서서 먹은 팬케이크.\n과일이 너무 많이 올라가서 한참 사진만 찍다가 시럽이 다 식었다.\n그래도 그날 아침 공기가 좋아서 자꾸 생각난다.',
     info: '반죽을 팬에 둥글게 구워 겹겹이 쌓고, 시럽과 과일을 올려 먹는다.',
-    groups: { 장소: '집에서', 감정: '축하할 때', 시간: '2025' }
+    groups: { 장소: '집에서', 감정: '다시 먹고 싶은', 시간: '2025' }
   },
   {
     id: 2,
@@ -37,13 +37,13 @@ const DESSERTS = [
     en: 'Tempura udon',
     image: 'images/udon.webp',
     x: 55.2, y: 24.5, size: 16.8, rotate: 0,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.01.18',
+    place: '도쿄 신주쿠 우동집',
+    who: '친구랑',
+    memory: '줄 서서 기다린 보람',
+    story: '눈 오는 날 30분을 기다려서 들어간 작은 우동집.\n새우튀김이 그릇보다 길어서 둘이 한참 웃었다.\n국물까지 다 마시고 나왔더니 몸이 녹았다.',
     info: '우동 위에 새우튀김과 나루토, 송송 썬 파를 올린 음식.',
-    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2026' }
+    groups: { 장소: '여행에서', 감정: '다시 먹고 싶은', 시간: '2025' }
   },
   {
     id: 3,
@@ -51,13 +51,13 @@ const DESSERTS = [
     en: 'Cherry',
     image: 'images/cherry.webp',
     x: 70.4, y: 16.7, size: 9.3, rotate: -8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.06.28',
+    place: '도쿄 츠키지 시장',
+    who: '친구랑',
+    memory: '한 알에 천 원 하던 체리',
+    story: '시장 골목에서 한 알씩 팔던 체리.\n비싸서 하나만 샀는데 너무 달아서 결국 한 봉지를 더 샀다.',
     info: '초여름이 제철인 작은 과일. 타르트나 케이크 위 장식으로 자주 쓰인다.',
-    groups: { 장소: '여행에서', 감정: '다시 먹고 싶은', 시간: '2024' }
+    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 4,
@@ -65,13 +65,13 @@ const DESSERTS = [
     en: 'Croissant',
     image: 'images/croissant.webp',
     x: 71.2, y: 35.2, size: 17.6, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.09.03',
+    place: '파리 동네 빵집',
+    who: '혼자',
+    memory: '부스러기가 옷에 다 묻었던 아침',
+    story: '여행 첫날 아침, 숙소 앞 빵집에서 산 크루아상.\n걸으면서 먹다가 옷이 부스러기 투성이가 됐다.\n버터 냄새가 하루 종일 손에 남아 있었다.',
     info: '버터를 넣은 반죽을 여러 번 접어 구워 결이 겹겹이 생기는 빵. 프랑스를 대표하는 비에누아즈리.',
-    groups: { 장소: '여행에서', 감정: '위로가 된', 시간: '2025' }
+    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2024' }
   },
   {
     id: 5,
@@ -79,13 +79,13 @@ const DESSERTS = [
     en: 'Peach',
     image: 'images/peach.webp',
     x: 87.0, y: 37.6, size: 12.8, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.08.09',
+    place: '외갓집',
+    who: '엄마랑',
+    memory: '손목까지 흐르던 복숭아 즙',
+    story: '외할머니가 깎아주신 복숭아.\n너무 잘 익어서 한 입 베어 물자마자 즙이 손목까지 흘렀다.',
     info: '한여름이 제철인 과일. 단면의 붉은 결이 씨앗 쪽으로 모인다.',
-    groups: { 장소: '여행에서', 감정: '축하할 때', 시간: '2026' }
+    groups: { 장소: '누군가에게 받은', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 6,
@@ -93,13 +93,13 @@ const DESSERTS = [
     en: 'Brownie sundae',
     image: 'images/sundae.webp',
     x: 74.7, y: 51.5, size: 10.6, rotate: 8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.10.26',
+    place: '을지로 디저트 바',
+    who: '친구랑',
+    memory: '생일에 받은 촛불 하나',
+    story: '친구가 생일이라고 데려간 디저트 바.\n브라우니 위에 꽂아준 작은 초 하나가 기억에 남는다.',
     info: '브라우니 위에 아이스크림과 초콜릿 소스, 체리를 올린 디저트.',
-    groups: { 장소: '동네에서', 감정: '처음 먹어본', 시간: '2024' }
+    groups: { 장소: '카페에서', 감정: '축하할 때', 시간: '2024' }
   },
   {
     id: 7,
@@ -107,13 +107,13 @@ const DESSERTS = [
     en: 'Watermelon',
     image: 'images/watermelon.webp',
     x: 86.3, y: 64.3, size: 8.9, rotate: 0,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.07.20',
+    place: '동네 과일가게',
+    who: '아빠랑',
+    memory: '반으로 갈라 숟가락으로',
+    story: '아빠가 퇴근길에 사 온 수박.\n반으로 갈라서 숟가락으로 퍼먹다가 씨 뱉기 시합을 했다.',
     info: '한여름이 제철인 과일. 붉은 속살에 까만 씨가 박혀 있다.',
-    groups: { 장소: '동네에서', 감정: '다시 먹고 싶은', 시간: '2025' }
+    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 8,
@@ -121,13 +121,13 @@ const DESSERTS = [
     en: 'Bagel',
     image: 'images/bagel.webp',
     x: 68.4, y: 66.2, size: 17.6, rotate: 0,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.03.08',
+    place: '합정 베이글 가게',
+    who: '혼자',
+    memory: '작업 끝나고 사 먹던 베이글',
+    story: '작업실에서 밤새우고 아침에 사 먹던 크림치즈 베이글.\n쫄깃해서 오래 씹다 보면 잠이 조금 깼다.',
     info: '반죽을 끓는 물에 데친 뒤 구워 겉은 단단하고 속은 쫄깃한 고리 모양 빵.',
-    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2026' }
+    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 9,
@@ -135,13 +135,13 @@ const DESSERTS = [
     en: 'Fig',
     image: 'images/fig.webp',
     x: 68.6, y: 84.3, size: 9.4, rotate: -8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.09.21',
+    place: '망원시장',
+    who: '엄마랑',
+    memory: '반을 가르면 별 모양',
+    story: '엄마가 시장에서 처음 사 온 무화과.\n반을 갈랐더니 안이 별처럼 퍼져 있어서 먹기 전에 한참 들여다봤다.',
     info: '꽃이 열매 속에 숨어 피는 과일. 반으로 가르면 붉은 속살이 드러난다.',
-    groups: { 장소: '동네에서', 감정: '축하할 때', 시간: '2024' }
+    groups: { 장소: '동네에서', 감정: '처음 먹어본', 시간: '2024' }
   },
   {
     id: 10,
@@ -149,13 +149,13 @@ const DESSERTS = [
     en: 'Canelé',
     image: 'images/canele.webp',
     x: 53.6, y: 74.2, size: 12.4, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.06.14',
+    place: '성수동 카페',
+    who: '친구랑',
+    memory: '겉이 생각보다 딱딱해서 놀람',
+    story: '친구가 꼭 먹어보라고 데려간 카페의 카눌레.\n포크로 찍었더니 겉이 캐러멜처럼 딱 소리를 냈다.\n속은 촉촉하고 바닐라 향이 오래 남았다.',
     info: '프랑스 보르도의 작은 구움과자. 겉은 캐러멜처럼 바삭하고 속은 촉촉하다.',
-    groups: { 장소: '동네에서', 감정: '처음 먹어본', 시간: '2025' }
+    groups: { 장소: '카페에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 11,
@@ -163,13 +163,13 @@ const DESSERTS = [
     en: 'Blueberry',
     image: 'images/blueberry.webp',
     x: 42.3, y: 88.2, size: 6.1, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.07.05',
+    place: '동네 마트',
+    who: '혼자',
+    memory: '입술이 보라색이 됐던 여름',
+    story: '한 팩 사다 놓고 작업하면서 하나씩 집어 먹던 블루베리.\n다 먹고 나니 손끝이랑 입술이 보라색이었다.',
     info: '작고 푸른 베리. 껍질에 하얀 분이 덮여 있다.',
-    groups: { 장소: '누군가에게 받은', 감정: '다시 먹고 싶은', 시간: '2026' }
+    groups: { 장소: '동네에서', 감정: '다시 먹고 싶은', 시간: '2025' }
   },
   {
     id: 12,
@@ -177,13 +177,13 @@ const DESSERTS = [
     en: 'Pizza',
     image: 'images/pizza.webp',
     x: 37.7, y: 71.5, size: 16.2, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.12.24',
+    place: '집',
+    who: '가족이랑',
+    memory: '크리스마스 이브의 배달 피자',
+    story: '크리스마스 이브에 온 가족이 거실에 모여 시켜 먹은 피자.\n치즈가 길게 늘어나서 다들 웃었다.',
     info: '납작한 반죽 위에 소스와 치즈를 올려 구운 이탈리아 음식.',
-    groups: { 장소: '누군가에게 받은', 감정: '위로가 된', 시간: '2024' }
+    groups: { 장소: '집에서', 감정: '축하할 때', 시간: '2024' }
   },
   {
     id: 13,
@@ -191,13 +191,13 @@ const DESSERTS = [
     en: 'Mandarin',
     image: 'images/mandarin.webp',
     x: 19.5, y: 74.3, size: 5.6, rotate: 0,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.12.20',
+    place: '할머니 댁',
+    who: '엄마랑',
+    memory: '손톱이 노랗게 물들 때까지',
+    story: '겨울마다 할머니 댁에 가면 상자째 있던 귤.\n이불 속에서 엄마랑 하나씩 까먹다 보면 손톱이 노랗게 물들었다.',
     info: '겨울이 제철인 과일. 껍질을 까면 조각조각 나뉜다.',
-    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2025' }
+    groups: { 장소: '누군가에게 받은', 감정: '위로가 된', 시간: '2024' }
   },
   {
     id: 14,
@@ -205,13 +205,13 @@ const DESSERTS = [
     en: 'Cherry cake',
     image: 'images/cherrycake.webp',
     x: 26.3, y: 58.2, size: 16.2, rotate: 5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.05.10',
+    place: '연희동 케이크 가게',
+    who: '친구가 사 줌',
+    memory: '친구가 사 온 축하 케이크',
+    story: '전시 끝난 날 친구가 사 온 체리 케이크.\n작업실 바닥에 앉아서 포크 하나로 나눠 먹었다.',
     info: '체리를 가득 올린 케이크 한 조각.',
-    groups: { 장소: '누군가에게 받은', 감정: '처음 먹어본', 시간: '2026' }
+    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2025' }
   },
   {
     id: 15,
@@ -219,13 +219,13 @@ const DESSERTS = [
     en: 'Tomato',
     image: 'images/tomato.webp',
     x: 11.2, y: 49.0, size: 11.7, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.08.02',
+    place: '외갓집 텃밭',
+    who: '외할머니랑',
+    memory: '따자마자 먹은 토마토',
+    story: '외할머니 텃밭에서 막 딴 토마토.\n햇볕에 데워져서 따뜻했고, 소금 없이도 달았다.',
     info: '여름이 제철인 열매채소. 꼭지의 초록 잎이 별 모양으로 퍼진다.',
-    groups: { 장소: '카페에서', 감정: '다시 먹고 싶은', 시간: '2024' }
+    groups: { 장소: '누군가에게 받은', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 16,
@@ -233,13 +233,13 @@ const DESSERTS = [
     en: 'Egg toast',
     image: 'images/eggtoast.webp',
     x: 26.5, y: 40.9, size: 12.7, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.02.15',
+    place: '집',
+    who: '혼자',
+    memory: '주말 아침의 에그 토스트',
+    story: '늦잠 잔 주말에 혼자 만들어 먹는 에그 토스트.\n노른자를 안 터뜨리고 굽는 게 늘 목표다.',
     info: '식빵 위에 달걀을 올려 구운 토스트.',
-    groups: { 장소: '카페에서', 감정: '위로가 된', 시간: '2025' }
+    groups: { 장소: '집에서', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 17,
@@ -247,13 +247,13 @@ const DESSERTS = [
     en: 'Flat peach',
     image: 'images/flatpeach.webp',
     x: 20.8, y: 24.2, size: 10.5, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.07.26',
+    place: '제주 동문시장',
+    who: '친구랑',
+    memory: '도넛처럼 생긴 복숭아',
+    story: '제주 여행에서 처음 본 납작한 복숭아.\n모양이 신기해서 먹기 전에 사진부터 잔뜩 찍었다.',
     info: '위아래가 눌린 듯 납작한 모양의 복숭아.',
-    groups: { 장소: '카페에서', 감정: '축하할 때', 시간: '2026' }
+    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 18,
@@ -261,13 +261,13 @@ const DESSERTS = [
     en: 'Toast',
     image: 'images/toast.webp',
     x: 36.9, y: 28.0, size: 14.4, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.01.04',
+    place: '동네 빵집',
+    who: '혼자',
+    memory: '갓 구운 식빵 냄새',
+    story: '새해 첫 주, 동네 빵집에서 갓 나온 식빵을 샀다.\n집에 오는 길에 냄새를 못 참고 귀퉁이를 뜯어 먹었다.',
     info: '노릇하게 구운 식빵 한 장.',
-    groups: { 장소: '카페에서', 감정: '처음 먹어본', 시간: '2024' }
+    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 19,
@@ -275,13 +275,13 @@ const DESSERTS = [
     en: 'Kabocha',
     image: 'images/pumpkin.webp',
     x: 43.9, y: 11.5, size: 13.5, rotate: -8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.11.09',
+    place: '외갓집',
+    who: '외할머니가 보내줌',
+    memory: '택배 상자 속 단호박',
+    story: '외할머니가 택배로 보내주신 단호박.\n쪄서 숟가락으로 떠먹으니 고구마보다 달았다.',
     info: '껍질은 짙은 초록, 속은 노랗고 단맛이 강한 호박.',
-    groups: { 장소: '카페에서', 감정: '다시 먹고 싶은', 시간: '2025' }
+    groups: { 장소: '누군가에게 받은', 감정: '위로가 된', 시간: '2024' }
   },
   {
     id: 20,
@@ -289,13 +289,13 @@ const DESSERTS = [
     en: 'Avocado',
     image: 'images/avocado.webp',
     spot: 'floor', size: 9.7, rotate: 5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.03.22',
+    place: '한남동 브런치 카페',
+    who: '친구랑',
+    memory: '반으로 가른 아보카도',
+    story: '친구랑 처음 간 브런치 카페에서 아보카도를 반으로 잘라 줬다.\n씨가 생각보다 커서 둘 다 놀랐다.',
     info: '부드럽고 고소한 초록 과육 가운데 큰 씨가 박힌 열매.',
-    groups: { 장소: '여행에서', 감정: '위로가 된', 시간: '2026' }
+    groups: { 장소: '카페에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 21,
@@ -303,13 +303,13 @@ const DESSERTS = [
     en: 'Baguette',
     image: 'images/baguette.webp',
     spot: 'floor', size: 6.6, rotate: 5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.09.05',
+    place: '파리 마레지구',
+    who: '혼자',
+    memory: '팔에 끼고 걷던 바게트',
+    story: '파리 사람들처럼 바게트를 팔에 끼고 걸어보고 싶었다.\n숙소에 도착했을 땐 이미 반이 없었다.',
     info: '길고 가는 프랑스 빵. 겉은 바삭하고 속은 쫄깃하다.',
-    groups: { 장소: '여행에서', 감정: '축하할 때', 시간: '2024' }
+    groups: { 장소: '여행에서', 감정: '다시 먹고 싶은', 시간: '2024' }
   },
   {
     id: 22,
@@ -317,13 +317,13 @@ const DESSERTS = [
     en: 'Fried egg',
     image: 'images/egg.webp',
     spot: 'floor', size: 13.7, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.09.13',
+    place: '집',
+    who: '동생이랑',
+    memory: '동생이 처음 해준 아침',
+    story: '동생이 처음으로 해준 달걀프라이.\n가장자리가 조금 탔지만 노른자는 완벽했다.',
     info: '달걀을 깨뜨려 기름 두른 팬에 익힌 요리.',
-    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2025' }
+    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2025' }
   },
   {
     id: 23,
@@ -331,13 +331,13 @@ const DESSERTS = [
     en: 'Acorn',
     image: 'images/acorn.webp',
     spot: 'floor', size: 6.3, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.10.12',
+    place: '북한산 산책로',
+    who: '아빠랑',
+    memory: '주머니에 넣어 온 도토리',
+    story: '아빠랑 산책하다가 주운 도토리.\n먹지는 못했지만 모자 쓴 모양이 귀여워서 그려두고 싶었다.',
     info: '참나무 열매. 가루를 내어 묵을 쑤어 먹는다.',
-    groups: { 장소: '여행에서', 감정: '다시 먹고 싶은', 시간: '2026' }
+    groups: { 장소: '동네에서', 감정: '다시 먹고 싶은', 시간: '2024' }
   },
   {
     id: 24,
@@ -345,13 +345,13 @@ const DESSERTS = [
     en: 'Bacon',
     image: 'images/bacon.webp',
     spot: 'floor', size: 15.6, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.04.26',
+    place: '뉴욕 다이너',
+    who: '친구랑',
+    memory: '바삭하게 구운 베이컨',
+    story: '여행 중 들른 다이너에서 시킨 아침 세트.\n베이컨이 과자처럼 바삭해서 따로 한 접시 더 시켰다.',
     info: '돼지고기 뱃살을 소금에 절여 훈연한 것.',
-    groups: { 장소: '여행에서', 감정: '위로가 된', 시간: '2024' }
+    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 25,
@@ -359,11 +359,11 @@ const DESSERTS = [
     en: 'Pudding',
     image: 'images/pudding.webp',
     spot: 'floor', size: 9.4, rotate: -8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.02.08',
+    place: '동네 편의점',
+    who: '혼자',
+    memory: '시험 끝나고 사 먹은 푸딩',
+    story: '시험 끝난 날 편의점에서 산 푸딩.\n캐러멜 소스를 마지막 한 숟가락까지 아껴 먹었다.',
     info: '달걀과 우유를 쪄서 굳히고 캐러멜 소스를 얹은 디저트.',
     groups: { 장소: '동네에서', 감정: '축하할 때', 시간: '2025' }
   },
@@ -373,13 +373,13 @@ const DESSERTS = [
     en: 'Olive',
     image: 'images/olive.webp',
     spot: 'floor', size: 15.6, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.05.24',
+    place: '스페인 바르셀로나 바',
+    who: '친구랑',
+    memory: '짭짤했던 올리브',
+    story: '바르셀로나의 작은 바에서 기본 안주로 나온 올리브.\n처음엔 짜서 놀랐는데 자꾸 손이 갔다.',
     info: '지중해 지역에서 자라는 열매. 절여 먹거나 기름을 짠다.',
-    groups: { 장소: '동네에서', 감정: '처음 먹어본', 시간: '2026' }
+    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 27,
@@ -387,13 +387,13 @@ const DESSERTS = [
     en: 'Shiitake',
     image: 'images/mushroom.webp',
     spot: 'floor', size: 12.0, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.11.23',
+    place: '집',
+    who: '엄마랑',
+    memory: '엄마의 표고버섯 전',
+    story: '엄마가 표고버섯에 별 모양 칼집을 내서 구워 주셨다.\n칼집 내는 걸 옆에서 따라 하다가 다 비뚤어졌다.',
     info: '갓에 별 모양 칼집을 내어 굽거나 끓여 먹는 버섯.',
-    groups: { 장소: '동네에서', 감정: '다시 먹고 싶은', 시간: '2024' }
+    groups: { 장소: '집에서', 감정: '위로가 된', 시간: '2024' }
   },
   {
     id: 28,
@@ -401,13 +401,13 @@ const DESSERTS = [
     en: 'Shrimp',
     image: 'images/shrimp.webp',
     spot: 'floor', size: 11.7, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.01.19',
+    place: '도쿄 이자카야',
+    who: '친구랑',
+    memory: '껍질째 구운 새우',
+    story: '여행 마지막 밤 이자카야에서 먹은 새우구이.\n친구가 껍질 까는 걸 다 해줬다.',
     info: '익히면 붉게 변하는 갑각류.',
-    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2025' }
+    groups: { 장소: '여행에서', 감정: '다시 먹고 싶은', 시간: '2025' }
   },
   {
     id: 29,
@@ -415,13 +415,13 @@ const DESSERTS = [
     en: 'Gimbap',
     image: 'images/gimbap.webp',
     spot: 'floor', size: 9.9, rotate: -8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.04.05',
+    place: '한강공원',
+    who: '친구들이랑',
+    memory: '소풍 가방 속 김밥',
+    story: '벚꽃 보러 간 날 친구들이 하나씩 싸 온 김밥.\n집집마다 속이 달라서 바꿔 먹는 재미가 있었다.',
     info: '밥과 여러 재료를 김에 말아 한입 크기로 썬 음식.',
-    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2026' }
+    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2025' }
   },
   {
     id: 30,
@@ -429,13 +429,13 @@ const DESSERTS = [
     en: 'Tamago sushi',
     image: 'images/tamago.webp',
     spot: 'floor', size: 11.3, rotate: -12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.06.07',
+    place: '동네 초밥집',
+    who: '아빠랑',
+    memory: '아빠가 마지막에 시켜준 계란초밥',
+    story: '아빠랑 둘이 간 초밥집에서 마지막에 꼭 계란초밥을 시켰다.\n어릴 때부터 제일 좋아해서 아빠가 기억하고 있었다.',
     info: '달걀말이를 밥 위에 얹고 김 띠로 묶은 초밥. 위에 연어알을 올렸다.',
-    groups: { 장소: '누군가에게 받은', 감정: '처음 먹어본', 시간: '2024' }
+    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 31,
@@ -443,13 +443,13 @@ const DESSERTS = [
     en: 'Dango',
     image: 'images/dango.webp',
     spot: 'floor', size: 14.2, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.01.17',
+    place: '도쿄 아사쿠사',
+    who: '친구랑',
+    memory: '걸으면서 먹은 당고',
+    story: '아사쿠사 골목에서 산 당고.\n간장 소스가 달고 짭짤해서 걷는 내내 손에 들고 다녔다.',
     info: '쌀가루 경단을 꼬치에 꿰어 달콤한 간장 소스를 바른 일본 간식.',
-    groups: { 장소: '누군가에게 받은', 감정: '다시 먹고 싶은', 시간: '2025' }
+    groups: { 장소: '여행에서', 감정: '처음 먹어본', 시간: '2025' }
   },
   {
     id: 32,
@@ -457,13 +457,13 @@ const DESSERTS = [
     en: 'Dumpling',
     image: 'images/dumpling.webp',
     spot: 'floor', size: 12.8, rotate: 8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.01.29',
+    place: '할머니 댁',
+    who: '가족이랑',
+    memory: '설날에 다 같이 빚은 만두',
+    story: '설날에 가족이 둘러앉아 빚은 만두.\n내가 빚은 건 모양이 제일 엉망이었는데 할머니가 제일 예쁘다고 했다.',
     info: '반죽 안에 소를 넣고 빚어 익힌 음식.',
-    groups: { 장소: '누군가에게 받은', 감정: '위로가 된', 시간: '2026' }
+    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2025' }
   },
   {
     id: 33,
@@ -471,13 +471,13 @@ const DESSERTS = [
     en: 'Tomato',
     image: 'images/tomato2.webp',
     spot: 'floor', size: 9.3, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.08.02',
+    place: '외갓집 텃밭',
+    who: '외할머니랑',
+    memory: '손바닥만 한 토마토',
+    story: '텃밭 구석에 작게 열린 토마토.\n큰 것보다 더 달아서 몰래 하나 더 따 먹었다.',
     info: '여름이 제철인 열매채소. 꼭지의 초록 잎이 별 모양으로 퍼진다.',
-    groups: { 장소: '누군가에게 받은', 감정: '축하할 때', 시간: '2024' }
+    groups: { 장소: '누군가에게 받은', 감정: '다시 먹고 싶은', 시간: '2025' }
   },
   {
     id: 34,
@@ -485,13 +485,13 @@ const DESSERTS = [
     en: 'Croissant',
     image: 'images/croissant2.webp',
     spot: 'floor', size: 14.2, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.10.11',
+    place: '망원동 빵집',
+    who: '혼자',
+    memory: '작업실 가는 길의 크루아상',
+    story: '작업실 가는 길에 빵집이 있어서 매번 하나씩 샀다.\n작은 사이즈라 아침으로 딱이었다.',
     info: '버터를 넣은 반죽을 여러 번 접어 구워 결이 겹겹이 생기는 빵.',
-    groups: { 장소: '카페에서', 감정: '처음 먹어본', 시간: '2025' }
+    groups: { 장소: '동네에서', 감정: '위로가 된', 시간: '2025' }
   },
   {
     id: 35,
@@ -499,13 +499,13 @@ const DESSERTS = [
     en: 'Butter pancake',
     image: 'images/pancake2.webp',
     spot: 'floor', size: 12.8, rotate: 12,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.11.02',
+    place: '집',
+    who: '동생이랑',
+    memory: '버터가 녹아내리던 팬케이크',
+    story: '동생이랑 집에서 직접 구운 팬케이크.\n모양은 엉성했지만 버터 올리는 순간이 제일 좋았다.',
     info: '팬케이크를 쌓아 버터 한 조각과 시럽을 올렸다.',
-    groups: { 장소: '카페에서', 감정: '다시 먹고 싶은', 시간: '2026' }
+    groups: { 장소: '집에서', 감정: '다시 먹고 싶은', 시간: '2025' }
   },
   {
     id: 36,
@@ -513,13 +513,13 @@ const DESSERTS = [
     en: 'Fig',
     image: 'images/fig2.webp',
     spot: 'floor', size: 8.1, rotate: -5,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2024.09.28',
+    place: '망원시장',
+    who: '엄마랑',
+    memory: '작고 단단한 무화과',
+    story: '시장에서 덤으로 받은 작은 무화과.\n크기는 작아도 씨가 톡톡 씹혀서 좋았다.',
     info: '꽃이 열매 속에 숨어 피는 과일. 반으로 가르면 붉은 속살이 드러난다.',
-    groups: { 장소: '카페에서', 감정: '위로가 된', 시간: '2024' }
+    groups: { 장소: '누군가에게 받은', 감정: '처음 먹어본', 시간: '2024' }
   },
   {
     id: 37,
@@ -527,12 +527,12 @@ const DESSERTS = [
     en: 'Leaf',
     image: 'images/leaf.webp',
     spot: 'floor', size: 5.6, rotate: -8,
-    date: '',
-    place: '장소',
-    who: '누구와',
-    memory: '한 줄 기억',
-    story: '',
+    date: '2025.10.25',
+    place: '동네 공원',
+    who: '혼자',
+    memory: '벌레 먹은 나뭇잎',
+    story: '산책길에 주운 나뭇잎.\n구멍이 숭숭 나 있었는데 누군가 맛있게 먹은 흔적 같아서 식탁에 같이 올렸다.',
     info: '벌레 먹은 구멍이 숭숭 난 초록 잎.',
-    groups: { 장소: '카페에서', 감정: '축하할 때', 시간: '2025' }
+    groups: { 장소: '동네에서', 감정: '다시 먹고 싶은', 시간: '2025' }
   }
 ];
