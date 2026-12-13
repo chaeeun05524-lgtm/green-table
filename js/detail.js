@@ -19,18 +19,6 @@ if (!d) {
            '</figure>';
   }).join('');
 
-  // 그때의 흔적: 사진이 없으면 빈 액자 3개
-  let traces = d.traces;
-  if (!traces || traces.length === 0) {
-    traces = [{ caption: '사진' }, { caption: '영수증' }, { caption: '포장지' }];
-  }
-  const traceHtml = traces.map(function (t) {
-    const inner = t.src
-      ? '<img src="' + t.src + '" alt="' + t.caption + '">'
-      : '<div class="ph">자리</div>';
-    return '<figure class="trace">' + inner + '<figcaption>' + t.caption + '</figcaption></figure>';
-  }).join('');
-
   main.innerHTML =
     '<section class="detail-art">' +
       '<div class="big-num">' + pad(d.id) + '</div>' +
@@ -47,8 +35,6 @@ if (!d) {
       '</div>' +
       '<h2 class="sec-title">만난 순간</h2>' +
       '<div class="scrap tilt-r"><p class="story">' + (d.story || '<span class="mute">기록 준비 중</span>') + '</p></div>' +
-      '<h2 class="sec-title">그때의 흔적</h2>' +
-      '<div class="traces">' + traceHtml + '</div>' +
       '<h2 class="sec-title">짧은 정보</h2>' +
       '<div class="scrap tilt-l"><p class="story">' + d.info + '</p></div>' +
     '</section>';

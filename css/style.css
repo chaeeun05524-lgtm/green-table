@@ -699,54 +699,6 @@ img { display: block; max-width: 100%; }
 .scrap.tilt-l { rotate: -0.6deg; }
 .scrap.tilt-l::after { left: auto; right: 32px; transform: rotate(6deg); }
 
-/* 그때의 흔적: 빨간 테이프로 붙인 사진 */
-.traces { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 10px; }
-
-.trace {
-  width: 150px;
-  padding: 8px 8px 26px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  position: relative;
-}
-
-.trace::before {
-  content: '';
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 56px;
-  height: 18px;
-  transform: translateX(-50%) rotate(-4deg);
-  background: var(--tape) center / cover;
-  opacity: 0.82;
-  clip-path: var(--tape-cut);
-  z-index: 1;
-}
-
-.trace:nth-child(odd) { transform: rotate(-2deg); }
-.trace:nth-child(even) { transform: rotate(1.5deg); }
-.trace:nth-child(even)::before { transform: translateX(-50%) rotate(5deg); }
-
-.trace img,
-.trace .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-
-.trace .ph {
-  display: grid;
-  place-items: center;
-  background: #E4E0D6;
-  font: 11px var(--mono);
-  color: var(--mute);
-}
-
-.trace figcaption {
-  position: absolute;
-  left: 0; right: 0; bottom: 4px;
-  text-align: center;
-  font: 11px var(--mono);
-  color: var(--mute);
-}
-
 /* 이전·다음으로 넘길 때 스케치북 종이 넘기는 효과 */
 .detail { transform-origin: left center; }
 .detail.turn-out-next { animation: turnOutNext 0.32s ease-in forwards; }
@@ -998,8 +950,6 @@ img { display: block; max-width: 100%; }
   .zooms { gap: 28px; }
   .zoom { width: 110px; height: 110px; }
   .zoom-wrap::after { left: -11px; top: -10px; width: 132px; height: 129px; }
-  .traces { gap: 12px; }
-  .trace { width: calc((100% - 24px) / 3); padding: 6px 6px 22px; }
   .big-num { width: 72px; height: 72px; font-size: 28px; }
   .link-line { display: none; }
   .mini { width: 50%; margin-bottom: 12px; }
