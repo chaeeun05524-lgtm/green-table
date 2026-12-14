@@ -236,6 +236,22 @@ window.addEventListener('resize', layoutFloor);
 // 3-1. 연결선: 같은 '장소'에서 만난 그림끼리 이어서, 장소마다 다른 색 선으로
 //      식탁 위·밖 상관없이 이어지고, 식탁이 돌면 끝점도 따라 움직여서 계속 다시 그림
 
+// 색연필 질감 필터: 선 가장자리를 거칠게 흔들고, 종이 결처럼 군데군데 비게
+const PENCIL_DEFS =
+  '<defs>' +
+    '<filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="1.4 0.6" numOctaves="2" seed="8" result="g"/>' +
+      '<feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="m"/>' +
+      '<feComposite in="d" in2="m" operator="in"/>' +
+    '</filter>' +
+    '<filter id="pencil-soft" x="-5%" y="-5%" width="110%" height="110%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="5" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>' +
+    '</filter>' +
+  '</defs>';
+
 const outerSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 outerSvg.setAttribute('class', 'outer-lines');
 scene.insertBefore(outerSvg, scene.children[1]);   // 식탁 위, 식탁 밖 그림 아래
@@ -312,13 +328,20 @@ function drawOuterLines() {
       if (len <= a.r + b.r) continue;
       const ux = (b.x - a.x) / len;
       const uy = (b.y - a.y) / len;
-      const xy = ' x1="' + (a.x + ux * a.r) + '" y1="' + (a.y + uy * a.r) +
-                 '" x2="' + (b.x - ux * b.r) + '" y2="' + (b.y - uy * b.r) + '"/>';
-      halo += '<line class="halo"' + xy;                              // 체크무늬 위에서도 보이게 흰 테두리
-      paths += '<line style="stroke:' + c.color + '"' + xy;
+      // 손으로 그은 듯 살짝 휘게 (선마다 휘는 정도가 다름)
+      const x1 = a.x + ux * a.r, y1 = a.y + uy * a.r;
+      const x2 = b.x - ux * b.r, y2 = b.y - uy * b.r;
+      const bend = ((i * 37 + c.els.length * 11) % 9 - 4) / 100 * len;
+      const mx = (x1 + x2) / 2 - uy * bend, my = (y1 + y2) / 2 + ux * bend;
+      const d = 'M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2;
+      halo += '<path class="halo" d="' + d + '"/>';                 // 체크무늬 위에서도 보이게 흰 바탕
+      // 색연필은 두 번 겹쳐 그은 선: 진한 선 + 살짝 비껴간 옅은 선
+      paths += '<path class="stroke" style="stroke:' + c.color + '" d="' + d + '"/>' +
+               '<path class="stroke2" style="stroke:' + c.color + '" d="' + d + '" transform="translate(0.8 -0.6)"/>';
     }
   });
-  outerSvg.innerHTML = halo + paths;
+  outerSvg.innerHTML = PENCIL_DEFS + '<g filter="url(#pencil-soft)">' + halo + '</g>' +
+                       '<g filter="url(#pencil)">' + paths + '</g>';
   requestAnimationFrame(drawOuterLines);
 }
 
