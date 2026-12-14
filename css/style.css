@@ -1091,6 +1091,6 @@ h1, h2, h3, h4, p, li, figcaption, label, small, button,
 .receipt, .receipt * { filter: none; }
 
 /* 손글씨체는 글자가 작게 보여서 크기를 맞추고, 타자기체용 자간은 풀어줌 */
-html, body * { font-size-adjust: 0.5 !important; letter-spacing: 0 !important; }
+html, body * { font-size-adjust: 0.45 !important; letter-spacing: 0 !important; }
 .receipt, .receipt * { font-size-adjust: none !important; letter-spacing: revert-layer !important; }
 .num, .big-num { font-size-adjust: none !important; }   /* 동그라미 안 번호는 원래 크기 */
