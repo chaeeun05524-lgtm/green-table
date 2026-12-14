@@ -5,13 +5,13 @@
    (채우는 법은 Claude가 알려준 순서대로)
    ========================================================= */
 const GUESTBOOK = {
-  formId: '',                 // 구글 폼 주소의 /d/e/ 뒤 긴 글자
-  fields: {                   // 각 질문의 entry 번호 (미리 채운 링크에서 확인)
-    food: '',                 // 예) 'entry.123456789'
-    name: '',
-    memory: ''
+  formId: '1FAIpQLSc85OlAWwBTwqU-Yqu6EPmRk_dOOaKU1_Xg7itHWKK-O4bxzw',  // 그린 식탁 방명록
+  fields: {
+    food: 'entry.329785215',    // 음식
+    name: 'entry.962066648',    // 이름 (또는 별명)
+    memory: 'entry.61515'       // 그 음식에 대한 기억
   },
-  sheetId: ''                 // 응답 시트 주소의 /d/ 뒤 긴 글자
+  sheetId: '1tfi8rDQ_R4BqTfi7t2wqzxqwfRN-IkwYjLhuBkJH0qM'  // 그린 식탁 방명록(응답)
 };
 
 const form = document.getElementById('gbForm');
