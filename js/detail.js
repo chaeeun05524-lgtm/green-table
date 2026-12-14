@@ -10,20 +10,11 @@ if (!d) {
 } else {
   document.title = d.name + ' · 그린 식탁';
 
-  // 확대 원 2개: 같은 그림을 크게 확대해서 일부만 보여줌
-  const zooms = (d.zooms || [[35, 35], [65, 65]]).map(function (z, i) {
-    return '<figure class="zoom-wrap">' +
-             '<div class="zoom" style="background-image:url(' + d.image + ');' +
-             'background-position:' + z[0] + '% ' + z[1] + '%"></div>' +
-             '<figcaption>디테일 ' + (i + 1) + '</figcaption>' +
-           '</figure>';
-  }).join('');
-
   main.innerHTML =
     '<section class="detail-art">' +
       '<div class="big-num">' + pad(d.id) + '</div>' +
-      '<img class="big-img" src="' + d.image + '" alt="' + d.name + '">' +
-      '<div class="zooms">' + zooms + '</div>' +
+      '<div class="loupe-host"><img class="big-img" src="' + d.image + '" alt="' + d.name + '"></div>' +
+      '<p class="loupe-hint">그림 위에 커서를 올리면 색연필 결이 크게 보여요</p>' +
     '</section>' +
     '<section class="detail-text">' +
       '<div class="detail-head">' +

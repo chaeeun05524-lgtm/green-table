@@ -629,41 +629,6 @@ img { display: block; max-width: 100%; }
   filter: drop-shadow(0 10px 10px rgba(60, 25, 15, 0.25));
 }
 
-/* 확대 원: 같은 그림을 크게 확대해서 색연필 결을 보여줌 */
-.zooms { display: flex; justify-content: center; gap: 40px; margin-top: 28px; }
-
-.zoom-wrap { position: relative; }
-
-.zoom {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background-color: #fff;
-  background-repeat: no-repeat;
-  background-size: 320%;   /* 확대 배율: 숫자가 클수록 크게 */
-}
-
-/* 확대 원 테두리도 크레용 손동그라미 */
-.zoom-wrap::after {
-  content: '';
-  position: absolute;
-  left: -14px;
-  top: -12px;
-  width: 168px;
-  height: 164px;
-  background: var(--ring-line) center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-
-.zoom-wrap:nth-child(2)::after { transform: rotate(140deg); }
-
-.zoom-wrap figcaption {
-  margin-top: 14px;
-  text-align: center;
-  font: 12px var(--hand);
-  color: var(--mute);
-}
-
 .detail-head {
   display: flex;
   justify-content: space-between;
@@ -931,9 +896,6 @@ img { display: block; max-width: 100%; }
   .colophon-meta { gap: 24px; }
 
 
-  .zooms { gap: 28px; }
-  .zoom { width: 110px; height: 110px; }
-  .zoom-wrap::after { left: -11px; top: -10px; width: 132px; height: 129px; }
   .big-num { width: 72px; height: 72px; font-size: 28px; }
   .link-line { display: none; }
   .mini { width: 50%; margin-bottom: 12px; }
@@ -1073,3 +1035,41 @@ img { display: block; max-width: 100%; }
   .gb-row { grid-template-columns: 1fr; }
   .gb-form { padding: 22px 20px; }
 }
+
+/* =========================================================
+   돋보기: 상세 그림 위에 커서를 올리면 색연필 테두리 돋보기
+   ========================================================= */
+.loupe-host { position: relative; width: 85%; margin: -24px auto 0; cursor: none; }
+.loupe-host .big-img { width: 100%; margin: 0; display: block; }
+
+.loupe {
+  position: fixed;
+  left: 0; top: 0;
+  width: 190px; height: 190px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.6);
+  transition: opacity .18s, transform .18s;
+}
+.loupe.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+.loupe .lens {
+  position: absolute; inset: 8px;
+  border-radius: 50%;
+  background-color: var(--paper);
+  background-repeat: no-repeat;
+  box-shadow: 0 8px 22px rgba(60, 25, 15, .22), inset 0 0 18px rgba(60, 25, 15, .08);
+}
+/* 렌즈 위 살짝 반사광 */
+.loupe .lens::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.35), transparent 38%);
+}
+.loupe svg { position: absolute; left: -10px; top: -10px; width: 290px; height: 290px; overflow: visible; }
+
+.loupe-hint {
+  margin-top: 14px; text-align: center;
+  font: 12px var(--hand); color: var(--mute);
+}
+@media (hover: none) { .loupe-hint { display: none; } }
