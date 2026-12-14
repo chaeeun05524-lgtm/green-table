@@ -9,8 +9,8 @@
   --mute: #8A877F;    /* 흐린 글씨 */
   --line: #D9D5CB;    /* 옅은 선 */
   --red: #D8432F;     /* 번호·도장·구분선 */
-  --sans: 'Gaegu', cursive;
-  --mono: 'Gaegu', cursive;                  /* 연필 손글씨 (사이트 전체) */
+  --sans: 'Poor Story', cursive;
+  --mono: 'Poor Story', cursive;                  /* 연필 손글씨 (사이트 전체) */
   --hand: var(--mono);                      /* 본문: 연필 손글씨 */
   --title: var(--mono);                     /* 제목: 연필 손글씨 */
 
@@ -72,9 +72,6 @@ img { display: block; max-width: 100%; }
 }
 
 /* 큰 제목: 잉크가 덜 묻은 듯한 타자 */
-.logo,
-.colophon h1,
-.detail-text h1,
 .big-num {
   -webkit-mask-image: var(--rough);
   mask-image: var(--rough);
@@ -799,7 +796,7 @@ img { display: block; max-width: 100%; }
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 88px;
   align-items: center;
-  --serif: 'Gaegu', cursive;
+  --serif: 'Poor Story', cursive;
 }
 
 /* 그림 한 점: 종이 위에 놓인 듯 */
@@ -930,7 +927,7 @@ img { display: block; max-width: 100%; }
   max-width: 1120px;
   margin: 64px auto 96px;
   padding: 0 48px;
-  --serif: 'Gaegu', cursive;
+  --serif: 'Poor Story', cursive;
 }
 
 .gb-intro { max-width: 620px; }
@@ -1093,7 +1090,7 @@ h1, h2, h3, h4, p, li, figcaption, label, small, button,
 }
 .receipt, .receipt * { filter: none; }
 
-/* 개구체는 글자가 작게 보여서 크기를 맞추고, 타자기체용 자간은 풀어줌 */
+/* 손글씨체는 글자가 작게 보여서 크기를 맞추고, 타자기체용 자간은 풀어줌 */
 html, body * { font-size-adjust: 0.56 !important; letter-spacing: 0 !important; }
 .receipt, .receipt * { font-size-adjust: none !important; letter-spacing: revert-layer !important; }
 .num, .big-num { font-size-adjust: none !important; }   /* 동그라미 안 번호는 원래 크기 */
