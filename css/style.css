@@ -813,166 +813,118 @@ img { display: block; max-width: 100%; }
    소개
    ========================================================= */
 .about {
-  position: relative;
-  max-width: 1100px;
-  margin: 56px auto 80px;
-  padding: 0 24px;
+  max-width: 1120px;
+  margin: 72px auto 96px;
+  padding: 0 48px;
   display: grid;
-  grid-template-columns: minmax(0, 720px) 1fr;
-  align-items: start;
-  gap: 8px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 88px;
+  align-items: center;
+  --serif: 'Noto Serif KR', 'Noto Serif CJK KR', serif;
 }
 
-/* 스케치북 한 장 */
-.sketchbook {
-  position: relative;
-  padding: 64px 64px 56px;
-  background-color: #FFFEFA;
-  background-image: var(--grain), var(--fiber);
-  border-radius: 4px 4px 6px 6px;
-  rotate: -1deg;
-  box-shadow:
-    0 1px 0 #EAE5DA,
-    0 3px 0 #FFFEFA, 0 4px 0 #E3DED2,   /* 밑에 깔린 종이 몇 장 */
-    0 6px 0 #FFFEFA, 0 7px 0 #DED8CB,
-    0 18px 30px rgba(60, 40, 20, 0.16);
+/* 그림 한 점: 종이 위에 놓인 듯 */
+.about-art { margin: 0; }
+
+.plate {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  padding: 14%;
+  background-color: #FFFEFB;
+  background-image: var(--grain);
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 24px 48px -24px rgba(60, 40, 20, 0.28);
 }
 
-/* 위쪽 스프링 고리 */
-.rings {
-  position: absolute;
-  left: 28px;
-  right: 28px;
-  top: -16px;
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(60, 25, 15, 0.22));
+}
+
+.about-art figcaption {
   display: flex;
   justify-content: space-between;
-}
-
-.rings span {
-  position: relative;
-  width: 14px;
-  height: 34px;
-}
-
-.rings span::before {   /* 종이에 뚫린 구멍 */
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 24px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #D9D3C6;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.rings span::after {    /* 철사 고리 */
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 0;
-  width: 5px;
-  height: 30px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #8E8A83, #E8E5DF 45%, #77736C);
-  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
-}
-
-.note-title {
-  font: 700 34px var(--title);
-  display: inline-block;
-  padding-bottom: 10px;
-  background: var(--crayon) bottom / 100% 12px no-repeat;   /* 크레용 밑줄 */
-  -webkit-mask-image: var(--rough);
-  mask-image: var(--rough);
-}
-
-.note-sub {
-  margin: 10px 0 30px;
+  margin-top: 14px;
   font: 12px var(--mono);
+  color: var(--mute);
+  letter-spacing: 0.02em;
+}
+
+.about-art .no { color: var(--red); }
+
+/* 작업노트 */
+.about-text { max-width: 520px; }
+
+.eyebrow {
+  font: 11px var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 22px;
+}
+
+.eyebrow span {
+  margin-left: 10px;
+  letter-spacing: 0.08em;
   color: var(--mute);
 }
 
-.about p { font-size: 16px; line-height: 2; margin-bottom: 16px; word-break: keep-all; }
-
-/* 작업노트 첫 문장: 크게 */
 .about .lead-line {
-  margin: 6px 0 26px;
-  font: 700 23px / 1.6 var(--title);
+  font: 600 30px / 1.55 var(--serif);
   color: var(--ink);
-  letter-spacing: -0.3px;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
 }
 
-/* 형광펜 대신 색연필로 쓱 칠한 강조 */
-.about mark {
-  background: linear-gradient(100deg, transparent 2%, rgba(242, 162, 58, 0.38) 4%, rgba(242, 162, 58, 0.3) 96%, transparent 98%) 0 62% / 100% 52% no-repeat;
-  color: inherit;
-  padding: 0 2px;
+.about .rule {
+  width: 36px;
+  height: 1px;
+  margin: 34px 0 30px;
+  background: var(--ink);
+  opacity: 0.5;
 }
 
-/* 테이프로 붙인 그림 */
-.taped {
-  position: absolute;
-  padding: 10px;
-  background: #fff;
-  box-shadow: 0 3px 8px rgba(60, 40, 20, 0.18);
+.about p:not(.eyebrow) {
+  font: 15.5px / 2.05 var(--serif);
+  color: #45433E;
+  margin-bottom: 18px;
+  word-break: keep-all;
 }
 
-.taped img { width: 100%; }
-
-.taped::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 60px;
-  height: 20px;
-  translate: -50% 0;
-  rotate: -6deg;
-  background: var(--tape) center / cover;
-  opacity: 0.82;
-  clip-path: var(--tape-cut);
+.about em {
+  font-style: normal;
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, rgba(216, 67, 47, 0.16) 62%);
 }
 
-.taped.t1 { width: 130px; right: -46px; top: 28px; rotate: 7deg; }
-.taped.t2 { width: 84px; left: -40px; bottom: 120px; rotate: -9deg; }
-.taped.t3 { width: 78px; right: 64px; bottom: -34px; rotate: -4deg; }
-.taped.t3::before { rotate: 8deg; }
-
-/* 색연필 낙서 */
-.doodle {
-  position: absolute;
-  fill: none;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.75;
+.colophon-meta {
+  display: flex;
+  gap: 36px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
-.doodle.d1 { width: 34px; left: 22px; top: 22px; stroke: #F2A23A; rotate: -12deg; }
-.doodle.d2 { width: 64px; left: 40%; bottom: 22px; stroke: #5B8DB8; }
-.doodle.d3 { width: 30px; right: 150px; top: 60px; stroke: #E79AB0; rotate: 10deg; }
-
-/* 옆에 놓인 색연필들 */
-.pencils {
-  width: 100%;
-  max-width: 380px;
-  margin-top: 140px;
-  filter: drop-shadow(0 4px 3px rgba(60, 40, 20, 0.22));
+.colophon-meta dt {
+  font: 10.5px var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--mute);
+  margin-bottom: 4px;
 }
 
+.colophon-meta dd { font: 13px var(--mono); color: var(--ink); }
 
 /* =========================================================
    좁은 화면 (휴대폰)
    ========================================================= */
 @media (max-width: 800px) {
-  .about { grid-template-columns: 1fr; margin: 52px auto 48px; padding: 0 20px; }
-  .sketchbook { padding: 52px 26px 44px; rotate: 0deg; }
-  .taped.t1 { width: 96px; right: -14px; top: -6px; }
-  .taped.t2 { display: none; }
-  .taped.t3 { right: 20px; }
-  .doodle.d3 { right: 110px; }
-  .pencils { margin: 10px auto 0; max-width: 300px; }
+  .about { grid-template-columns: 1fr; gap: 40px; margin: 40px auto 64px; padding: 0 24px; }
+  .about-art { max-width: 320px; margin: 0 auto; width: 100%; }
+  .about .lead-line { font-size: 24px; }
+  .colophon-meta { gap: 24px; }
+
 
   .zooms { gap: 28px; }
   .zoom { width: 110px; height: 110px; }
