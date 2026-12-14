@@ -893,7 +893,15 @@ img { display: block; max-width: 100%; }
   color: var(--mute);
 }
 
-.about p { font-size: 16px; line-height: 2; margin-bottom: 16px; }
+.about p { font-size: 16px; line-height: 2; margin-bottom: 16px; word-break: keep-all; }
+
+/* 작업노트 첫 문장: 크게 */
+.about .lead-line {
+  margin: 6px 0 26px;
+  font: 700 23px / 1.6 var(--title);
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
 
 /* 형광펜 대신 색연필로 쓱 칠한 강조 */
 .about mark {
