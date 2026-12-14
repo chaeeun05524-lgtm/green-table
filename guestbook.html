@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방명록 · 그린 식탁</title>
+  <meta name="description" content="색연필로 그린 디저트와 음식, 그걸 먹던 순간을 모은 그림 식탁.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="그린 식탁">
+  <meta property="og:description" content="색연필로 그린 디저트와 음식, 그걸 먹던 순간을 모은 그림 식탁">
+  <meta property="og:image" content="https://chaeeun05524-lgtm.github.io/green-table/og.jpg">
+  <meta property="og:url" content="https://chaeeun05524-lgtm.github.io/green-table/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 공통 머리말 -->
+  <header class="site-header">
+    <a href="index.html" class="logo">그린 식탁</a>
+    <span class="subtitle">색연필로 기록한 맛의 순간</span>
+    <nav class="menu">
+      <span class="modes">
+        <a href="index.html">식탁</a>
+        <a href="receipt.html">영수증</a>
+      </span>
+      <a href="category.html">분류</a>
+      <a href="about.html">소개</a>
+      <a href="guestbook.html" class="on">방명록</a>
+    </nav>
+  </header>
+
+  <main class="guestbook">
+
+    <section class="gb-intro">
+      <p class="eyebrow">Guest Book <span>방명록</span></p>
+      <h1 class="gb-title">당신의 식탁에도<br>오래 남은 한 접시가 있나요?</h1>
+      <p class="gb-lead">음식 이름과 그때의 기억을 적어 주세요. 쪽지로 접어 이 식탁 위에 함께 올려 둘게요.</p>
+    </section>
+
+    <!-- 쓰는 칸 -->
+    <form class="gb-form" id="gbForm" autocomplete="off">
+      <div class="gb-row">
+        <label>음식<input name="food" maxlength="20" placeholder="예) 할머니 김치전" required></label>
+        <label>이름<input name="name" maxlength="12" placeholder="비워두면 익명"></label>
+      </div>
+      <label>기억<textarea name="memory" maxlength="200" rows="4" placeholder="언제, 어디서, 누구와 먹었는지 짧게 적어 주세요." required></textarea></label>
+      <div class="gb-foot">
+        <span class="gb-count"><b id="gbCount">0</b> / 200</span>
+        <button type="submit">쪽지 남기기</button>
+      </div>
+      <p class="gb-msg" id="gbMsg" role="status"></p>
+    </form>
+
+    <!-- 남겨진 쪽지들 (js/guestbook.js가 채움) -->
+    <section class="gb-wall" id="gbWall" aria-live="polite"></section>
+
+  </main>
+
+  <script src="js/guestbook.js"></script>
+</body>
+</html>
