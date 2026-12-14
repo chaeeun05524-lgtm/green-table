@@ -302,7 +302,7 @@ const DESSERTS = [
     name: '바게트',
     en: 'Baguette',
     image: 'images/baguette.webp',
-    spot: 'floor', size: 6.6, rotate: 5,
+    spot: 'floor', size: 8.9, rotate: 5,
     date: '2024.09.05',
     place: '파리 마레지구',
     who: '혼자',
