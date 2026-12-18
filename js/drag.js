@@ -17,7 +17,7 @@ document.querySelectorAll('.dish').forEach(function (el) {
 
   el.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
-    if (scene.classList.contains('stacked') && el.classList.contains('floor')) return;   // 휴대폰 목록에서는 안 움직임
+    if ((scene.classList.contains('stacked') || scene.classList.contains('mobile')) && el.classList.contains('floor')) return;   // 휴대폰 목록에서는 안 움직임
     dragging = { el: el, x0: e.clientX, y0: e.clientY, onTable: !el.classList.contains('floor') };
     moved = false;
   });

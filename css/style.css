@@ -210,6 +210,15 @@ img { display: block; max-width: 100%; }
   object-fit: contain;
 }
 
+/* 휴대폰: 식탁 위아래로 그림을 흩어 놓기 (위치는 home.js layoutMobile) */
+.scene.mobile { margin: 16px 12px 32px; }
+.scene.mobile .legend {
+  position: absolute; left: 0; right: 0; top: 0; bottom: auto;
+  flex-direction: row; flex-wrap: wrap; gap: 4px 14px;
+}
+.scene.mobile .dish.floor { touch-action: auto; }
+@media (max-width: 760px) { html, body { overflow-x: clip; } }   /* 도는 식탁보가 옆으로 삐져나와 화면이 흔들리지 않게 */
+
 /* 돌아가는 식탁보 (체크무늬 + 디저트 + 연결선) */
 .spin {
   --check: rgba(216, 67, 47, 0.4);  /* 체크 색 진하기 (0~1) */

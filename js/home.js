@@ -105,18 +105,9 @@ const floorDishes = onFloor.map(function (d) {
 function layoutFloor() {
   const W = scene.clientWidth;
 
-  // 좁은 화면(휴대폰)에서는 식탁 아래에 차례로 늘어놓기
-  if (W < 760) {
-    scene.classList.add('stacked');
-    scene.style.height = '';
-    floorDishes.forEach(function (f) {
-      f.el.style.left = '';
-      f.el.style.top = '';
-      f.el.style.width = '';
-    });
-    return;
-  }
-  scene.classList.remove('stacked');
+  // 좁은 화면(휴대폰): 식탁을 가운데 두고, 식탁 밖 그림을 위아래로 나눠 흩어 놓기
+  if (W < 760) { layoutMobile(W); return; }
+  scene.classList.remove('stacked', 'mobile');
 
   // 들어가자마자 한 화면에 다 보이게: 머리말 아래 남은 높이를 무대 높이로
   const H = Math.max(window.innerHeight - scene.getBoundingClientRect().top - window.scrollY - 16, 420);
@@ -258,6 +249,66 @@ function layoutFloor() {
     f.el.style.left = f.x + 'px';
     f.el.style.top = f.y + 'px';
   });
+}
+
+// 휴대폰 배치: 설명표 → 위쪽 그림들 → 식탁 → 아래쪽 그림들
+function layoutMobile(W) {
+  scene.classList.remove('stacked');
+  scene.classList.add('mobile');
+  const legendEl = scene.querySelector('.legend');
+  const lgH = legendEl ? legendEl.offsetHeight + 14 : 0;
+
+  const COLS = 3;
+  const cell = W / COLS;
+  const rowH = cell * 0.74;
+  const T = W * 0.96;
+
+  // 같은 장소끼리 이웃하게 줄 세운 뒤 반은 위, 반은 아래
+  const list = floorDishes.slice().sort(function (a, b) {
+    const ga = PLACE_ORDER.indexOf(a.d.groups['장소']);
+    const gb = PLACE_ORDER.indexOf(b.d.groups['장소']);
+    return (ga < 0 ? 99 : ga) - (gb < 0 ? 99 : gb) || a.d.id - b.d.id;
+  });
+  const half = Math.ceil(list.length / 2);
+  const top = list.slice(0, half);
+  const bottom = list.slice(half);
+  const topRows = Math.ceil(top.length / COLS);
+  const bottomRows = Math.ceil(bottom.length / COLS);
+
+  const topStart = lgH;
+  const tableTop = topStart + topRows * rowH + 4;
+  const bottomStart = tableTop + T + 10;
+  const H = bottomStart + bottomRows * rowH + 10;
+
+  scene.style.height = H + 'px';
+  tableEl.style.width = T + 'px';
+  tableEl.style.top = tableTop + 'px';
+
+  function place(items, y0) {
+    items.forEach(function (f, i) {
+      const r = Math.floor(i / COLS);
+      const c = i % COLS;
+      // 줄마다 살짝 엇갈리고, 하나하나 조금씩 흐트러지게
+      const shift = (r % 2 ? 0.16 : -0.12) * cell;
+      const jx = (((f.d.id * 37) % 21) - 10) / 100 * cell;
+      const jy = (((f.d.id * 53) % 21) - 10) / 60 * rowH;
+      // 식탁 위 그림과 어울리는 크기로, 길쭉한 그림은 줄 높이를 넘지 않게
+      let w = Math.min(cell * 0.6, T * f.d.size / 100 * 1.7);
+      f.el.style.width = w + 'px';
+      let h = f.el.offsetHeight || w;
+      const maxH = rowH * 0.78;
+      if (h > maxH) { w = w * maxH / h; f.el.style.width = w + 'px'; h = maxH; }
+      let x = cell * (c + 0.5) + shift + jx;
+      let y = y0 + rowH * (r + 0.5) + jy;
+      x = Math.min(Math.max(x, w / 2 + 6), W - w / 2 - 6);
+      y = Math.min(Math.max(y, y0 + h / 2 + 4), y0 + rowH * (r + 1) - 4);
+      f.x = x; f.y = y;
+      f.el.style.left = x + 'px';
+      f.el.style.top = y + 'px';
+    });
+  }
+  place(top, topStart);
+  place(bottom, bottomStart);
 }
 
 layoutFloor();
