@@ -5,14 +5,14 @@
 /* ---------- 색과 글꼴 ---------- */
 :root {
   --paper: #FBF9F4;   /* 미색 종이 */
-  --ink: #2C2C2A;     /* 먹색 글씨 */
+  --ink: #5A5853;     /* 연필 회색 글씨 */
   --mute: #8A877F;    /* 흐린 글씨 */
   --line: #D9D5CB;    /* 옅은 선 */
   --red: #D8432F;     /* 번호·도장·구분선 */
-  --sans: 'Poor Story', cursive;
-  --mono: 'Poor Story', cursive;                  /* 연필 손글씨 (사이트 전체) */
-  --hand: var(--mono);                      /* 본문: 연필 손글씨 */
-  --title: var(--mono);                     /* 제목: 연필 손글씨 */
+  --sans: 'Gowun Dodum', sans-serif;
+  --mono: 'Gowun Dodum', sans-serif;                  /* 고운돋움 (사이트 전체) */
+  --hand: var(--mono);                      /* 본문 */
+  --title: var(--mono);                     /* 제목 */
 
   /* 러프한 질감 (그림 파일 없이 코드로 만든 무늬) */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0 0.22 0.55 0 0 0 -0.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");        /* 종이 알갱이 */
@@ -655,7 +655,7 @@ img { display: block; max-width: 100%; }
 
 .story {
   font: 15px / 1.9 var(--hand);
-  color: #4A4945;
+  color: #5A5853;
   white-space: pre-line;   /* data.js의 \n을 줄바꿈으로 */
 }
 
@@ -796,7 +796,7 @@ img { display: block; max-width: 100%; }
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 88px;
   align-items: center;
-  --serif: 'Poor Story', cursive;
+  --serif: 'Gowun Dodum', sans-serif;
 }
 
 /* 그림 한 점: 종이 위에 놓인 듯 */
@@ -864,7 +864,7 @@ img { display: block; max-width: 100%; }
 
 .about p:not(.eyebrow) {
   font: 15.5px / 2.05 var(--serif);
-  color: #45433E;
+  color: #5A5853;
   margin-bottom: 18px;
   word-break: keep-all;
 }
@@ -927,12 +927,12 @@ img { display: block; max-width: 100%; }
   max-width: 1120px;
   margin: 64px auto 96px;
   padding: 0 48px;
-  --serif: 'Poor Story', cursive;
+  --serif: 'Gowun Dodum', sans-serif;
 }
 
 .gb-intro { max-width: 620px; }
 .gb-title { font: 600 30px / 1.55 var(--serif); letter-spacing: -0.02em; word-break: keep-all; }
-.gb-lead { margin-top: 16px; font: 15.5px / 1.9 var(--serif); color: #45433E; word-break: keep-all; }
+.gb-lead { margin-top: 16px; font: 15.5px / 1.9 var(--serif); color: #5A5853; word-break: keep-all; }
 
 /* 쓰는 칸: 종이 한 장 */
 .gb-form {
@@ -1030,7 +1030,7 @@ img { display: block; max-width: 100%; }
 }
 
 .gb-note h3 { font: 600 18px / 1.4 var(--serif); margin-bottom: 8px; }
-.gb-note p { font: 14px / 1.85 var(--serif); color: #45433E; white-space: pre-line; word-break: keep-all; }
+.gb-note p { font: 14px / 1.85 var(--serif); color: #5A5853; white-space: pre-line; word-break: keep-all; }
 .gb-note .by { display: block; margin-top: 14px; font: 11px var(--mono); color: var(--mute); text-align: right; }
 .gb-note.mine .by::after { content: ' · 방금'; color: var(--red); }
 .gb-empty { font: 13px var(--mono); color: var(--mute); }
@@ -1090,7 +1090,7 @@ h1, h2, h3, h4, p, li, figcaption, label, small, button,
 }
 .receipt, .receipt * { filter: none; }
 
-/* 손글씨체는 글자가 작게 보여서 크기를 맞추고, 타자기체용 자간은 풀어줌 */
-html, body * { font-size-adjust: 0.45 !important; letter-spacing: 0 !important; }
+/* 글씨체마다 크기가 달라 보여서 크기를 맞추고, 타자기체용 자간은 풀어줌 */
+html, body * { font-size-adjust: 0.54 !important; letter-spacing: 0 !important; }
 .receipt, .receipt * { font-size-adjust: none !important; letter-spacing: revert-layer !important; }
 .num, .big-num { font-size-adjust: none !important; }   /* 동그라미 안 번호는 원래 크기 */
