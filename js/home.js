@@ -192,23 +192,45 @@ function layoutFloor() {
   });
 
   // 겹치는 그림은 서로 살살 밀어내기 (식탁과도 겹치지 않게)
+  // 그림마다 실제 차지하는 크기 (기울어진 것까지 포함한 가로·세로 반지름)
   floorDishes.forEach(function (f) {
     const w = f.el.offsetWidth;
     const h = f.el.offsetHeight || w;
+    const a = (f.d.rotate || 0) * Math.PI / 180;
+    f.hw = (Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a))) / 2;
+    f.hh = (Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a))) / 2;
     f.r = Math.sqrt(w * h) / 2 + 6;
   });
+
+  // 왼쪽 아래 장소 설명표 자리 (그림이 들어가지 않게)
+  const sceneBox = scene.getBoundingClientRect();
+  const legendEl = scene.querySelector('.legend') || document.querySelector('.legend');
+  const lg = legendEl ? legendEl.getBoundingClientRect() : null;
+  const legendBox = lg && lg.width ? {
+    l: lg.left - sceneBox.left - 10, t: lg.top - sceneBox.top - 14,
+    r: lg.right - sceneBox.left + 12, b: H
+  } : null;
+  const PAD_TOP = 22;   // 위쪽 용수철 줄과 번호 동그라미가 닿지 않게
+  const PAD = 10;
   for (let it = 0; it < 200; it++) {
     for (let i = 0; i < floorDishes.length; i++) {
       for (let j = i + 1; j < floorDishes.length; j++) {
         const a = floorDishes[i];
         const b = floorDishes[j];
+        // 실제 그림 크기(네모)로 겹침 검사: 덜 겹친 방향으로 밀어내기
         const dx = b.x - a.x;
         const dy = b.y - a.y;
-        const d = Math.hypot(dx, dy) || 0.01;
-        const over = a.r + b.r - d;
-        if (over > 0) {
-          a.x -= dx / d * over / 2; a.y -= dy / d * over / 2;
-          b.x += dx / d * over / 2; b.y += dy / d * over / 2;
+        const GAP = 12;
+        const ox = a.hw + b.hw + GAP - Math.abs(dx);
+        const oy = a.hh + b.hh + GAP - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (ox < oy) {
+            const sx = (dx >= 0 ? 1 : -1) * ox / 2;
+            a.x -= sx; b.x += sx;
+          } else {
+            const sy = (dy >= 0 ? 1 : -1) * oy / 2;
+            a.y -= sy; b.y += sy;
+          }
         }
       }
     }
@@ -216,10 +238,19 @@ function layoutFloor() {
       const dx = f.x - cx;
       const dy = f.y - cy;
       const d = Math.hypot(dx, dy);
-      const min = T / 2 + f.r * 0.8;
+      const min = T / 2 + Math.hypot(f.hw, f.hh) * 0.78 + 8;   // 식탁 가장자리에 걸치지 않게
       if (d < min) { f.x = cx + dx / d * min; f.y = cy + dy / d * min; }
-      f.x = Math.min(Math.max(f.x, f.r * 0.6), W - f.r * 0.6);
-      f.y = Math.min(Math.max(f.y, f.r * 0.95), H - f.r * 0.8);   // 위쪽 용수철 줄에 걸리지 않게
+      // 설명표와 겹치면 위나 오른쪽 중 가까운 쪽으로 빼기
+      if (legendBox &&
+          f.x + f.hw > legendBox.l && f.x - f.hw < legendBox.r &&
+          f.y + f.hh > legendBox.t && f.y - f.hh < legendBox.b) {
+        const up = f.y + f.hh - legendBox.t;
+        const right = legendBox.r - (f.x - f.hw);
+        if (up < right) f.y -= up; else f.x += right;
+      }
+      // 화면 안에, 위쪽 용수철 줄 아래로
+      f.x = Math.min(Math.max(f.x, f.hw + PAD), W - f.hw - PAD);
+      f.y = Math.min(Math.max(f.y, f.hh + PAD_TOP), H - f.hh - PAD);
     });
   }
 
@@ -373,6 +404,7 @@ allDishes.forEach(function (el) {
 
 if (SHOW_LINES) {
   scene.appendChild(legend);
+  layoutFloor();   // 설명표 자리를 피해서 다시 놓기
   buildChains();
   window.addEventListener('load', buildChains);
   window.addEventListener('resize', buildChains);
